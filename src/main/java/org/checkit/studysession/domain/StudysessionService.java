@@ -127,7 +127,7 @@ public class StudysessionService {
         session.getDistractors().addAll(distractors);
         return toDto(studysessionRepository.save(session));
     }
-    // ─── Listar sesiones del usuario ──────────────────────────────────────────
+    //  Listar sesiones del usuario
 
     public List<StudysessionResponseDto> getUserSessions(User user) {
         return studysessionRepository.findByUser(user)

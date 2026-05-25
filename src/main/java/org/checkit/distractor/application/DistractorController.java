@@ -23,10 +23,8 @@ public class DistractorController {
     private final DistractorService distractorService;
     private final DistractorOpenedNotifier distractorOpenedNotifier;
 
-    /**
-     * POST /api/distractors
-     * Crea un nuevo distractor (app/URL a bloquear) para el usuario autenticado.
-     */
+    // Crea un nuevo distractor (app/URL a bloquear) para el usuario autenticado.
+
     @PostMapping
     public ResponseEntity<DistractorResponseDto> createDistractor(
             @AuthenticationPrincipal User user,
@@ -36,10 +34,8 @@ public class DistractorController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    /**
-     * GET /api/distractors
-     * Lista todos los distractores del usuario.
-     */
+    //Lista todos los distractores del usuario.
+
     @GetMapping
     public ResponseEntity<List<DistractorResponseDto>> getUserDistractors(
             @AuthenticationPrincipal User user) {
@@ -48,11 +44,10 @@ public class DistractorController {
     }
 
 
-    /**
-     * POST /api/distractors/opened
-     * La extensión de Chrome notifica que el usuario abrió un distractor durante
-     * una sesión activa. Se genera una notificación de alerta.
-     */
+
+     //La extensión de Chrome notifica que el usuario abrió un distractor durante
+     //una sesión activa. Se genera una notificación de alerta.
+
     @PostMapping("/opened")
     public ResponseEntity<Void> distractorOpened(
             @AuthenticationPrincipal User user,

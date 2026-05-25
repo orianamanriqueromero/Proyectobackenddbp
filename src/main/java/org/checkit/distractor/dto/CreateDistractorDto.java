@@ -9,5 +9,5 @@ public class CreateDistractorDto {
     @NotBlank(message = "El nombre es obligatorio")
     private String name;
 
-    // URL puede ser null si el distractor es sólo una app móvil sin URL
+    // URL puede ser null si el distractor es sólo una app móvil
     private String url;}

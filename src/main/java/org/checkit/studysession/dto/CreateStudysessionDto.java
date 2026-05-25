@@ -11,7 +11,7 @@ public class CreateStudysessionDto {
     @NotNull(message = "El método de estudio es obligatorio")
     private String method; // "POMODORO"
 
-    // Opcional: si el usuario quiere programar la sesión con anticipación
+    // Opcional: si el usuario quiere prgramar la sesión con anticipación
     private ZonedDateTime scheduledStart;
     private ZonedDateTime scheduledEnd;
 }

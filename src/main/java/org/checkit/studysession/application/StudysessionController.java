@@ -51,11 +51,9 @@ public class StudysessionController {
         return ResponseEntity.ok(studysessionService.getUserSessions(user));
     }
 
-    /**
-     * GET /api/study-sessions/active
-     * Devuelve la configuración de la sesión activa (URLs bloqueadas).
-     * Usada por la extensión de Chrome y la app móvil.
-     */
+    //Devuelve la configuración de la sesión activa (URLs bloqueadas).
+    //Usada por la extensión de Chrome y la app móvil.
+
     @GetMapping("/active")
     public ResponseEntity<ActiveSessionResponseDto> getActiveSession(
             @AuthenticationPrincipal User user) {
@@ -63,10 +61,8 @@ public class StudysessionController {
         return ResponseEntity.ok(studysessionService.getActiveMobileSessionConfig(user));
     }
 
-    /**
-     * POST /api/study-sessions/{sessionId}/distractors
-     * Agrega distractores (URLs bloqueadas) a una sesión activa.
-     */
+    //Agrega distractores (URLs bloqueadas) a una sesión activa.
+
     @PostMapping("/{sessionId}/distractors")
     public ResponseEntity<StudysessionResponseDto> addDistractors(
             @AuthenticationPrincipal User user,
@@ -76,10 +72,9 @@ public class StudysessionController {
         return ResponseEntity.ok(studysessionService.addDistractors(user, sessionId, dto));
     }
 
-    /**
-     * POST /api/study-sessions/micro-notification
-     * Dispara una micro-notificación motivacional dentro de la sesión activa.
-     */
+    //POST /api/study-sessions/micro-notification
+     //Dispara una micro-notificación motivacional dentro de la sesión activa.
+
     @PostMapping("/micro-notification")
     public ResponseEntity<Notif> triggerMicroNotification(
             @AuthenticationPrincipal User user) {
@@ -87,10 +82,9 @@ public class StudysessionController {
         return ResponseEntity.ok(studysessionService.triggerInSessionMicroNotification(user));
     }
 
-    /**
-     * GET /api/study-sessions/widget-message
-     * Devuelve el mensaje motivacional para el widget de la app.
-     */
+    //GET /api/study-sessions/widget-message
+     //Devuelve el mensaje motivacional para el widget de la app.
+
     @GetMapping("/widget-message")
     public ResponseEntity<String> getWidgetMessage(
             @AuthenticationPrincipal User user) {
